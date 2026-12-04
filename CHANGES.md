@@ -17,6 +17,12 @@
   `@seneca/doc` `^9.0.0`. The tests use `await seneca.ready()`.
 * Documentation: the Seneca 3, Node.js 22 and `4.0.0-rc5` notes are
   removed, and install lines name `seneca@^4`.
+* Tests run on the Node.js test runner (`node:test`) with
+  `node:assert/strict`. `@hapi/lab` and `@hapi/code` are removed from the
+  development dependencies. The 17 tests are the same, and `npm test`
+  still requires 80% line coverage. `npm run coverage` writes an lcov
+  report to `test/lcov.info`. The repository has an `.nvmrc` that selects
+  Node.js 24.
 
 ## 2.2.0
 
@@ -28,8 +34,7 @@
 * Tests run against a Docker memcached 1.6 (`npm run services:up`,
   host port 11311, `SENECA_TEST_MEMCACHED_HOST`/`_PORT`), verify that
   close ends the connection, and close every Seneca instance.
-* Test runner: `@hapi/lab` 26 and `@hapi/code` 9; linting removed from
-  `npm test`; coverage HTML moved to `npm run test-cov-html`.
+* Linting removed from `npm test`.
 * Removed `.travis.yml`, the coveralls script, the tracked coverage
   report and the lockfile that pointed at a local registry.
 * Documentation reorganized into `docs/` (Diátaxis).

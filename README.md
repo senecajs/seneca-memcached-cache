@@ -88,7 +88,9 @@ Full documentation index: [docs/README.md](docs/README.md).
 ## Contributing
 
 The [Senecajs org](https://github.com/senecajs/) encourages open
-participation. To run the tests (Node.js 24 or later):
+participation. The tests run on the Node.js test runner (`node:test`)
+with `node:assert/strict`. To run them (Node.js 24 or later, `.nvmrc`
+selects 24):
 
 ```sh
 npm install

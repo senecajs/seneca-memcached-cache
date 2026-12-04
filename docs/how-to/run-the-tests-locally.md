@@ -48,5 +48,7 @@ Goal: run the test suite against a real memcached server.
 
 `npm test` does not start Docker. In GitHub Actions the same image runs
 as a service container on the same port (see the patch in `.patches/`).
-`npm run test-cov-html` writes an HTML coverage report to
-`test/coverage.html`.
+The tests run on the Node.js test runner (`node:test`) with
+`node:assert/strict`. `npm test` prints a coverage report of
+`memcached-cache.js` and fails below 80% line coverage.
+`npm run coverage` also writes an lcov report to `test/lcov.info`.
