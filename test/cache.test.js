@@ -3,23 +3,13 @@
 
 // run memcached for this to work!
 
-var Assert = require('assert')
-var Util = require('util')
-
-var Lab = require('@hapi/lab')
-var Code = require('@hapi/code')
+const { describe, test } = require('node:test')
+const Assert = require('node:assert/strict')
 
 const PluginValidator = require('seneca-plugin-validator')
 const Plugin = require('..')
 
 var Seneca = require('seneca')
-
-var lab = (exports.lab = Lab.script())
-var describe = lab.describe
-var it = make_it(lab)
-var expect = Code.expect
-
-var tmx = parseInt(process.env.TIMEOUT_MULTIPLIER || 1, 10)
 
 // Connection settings: defaults match docker-compose.yml (npm run services:up).
 var MEMCACHED_HOST = process.env.SENECA_TEST_MEMCACHED_HOST || '127.0.0.1'
@@ -30,136 +20,155 @@ var seneca = Seneca().test().quiet().use(Plugin, plugin_options)
 
 var standard = require('@seneca/cache-test')
 
-lab.test('validate', PluginValidator(Plugin, module))
+test('validate', PluginValidator(Plugin, module))
 
 describe('memcached', function () {
-  it('basic', function (done) {
+  test('basic', function (t, done) {
     standard.basictest(seneca, done)
   })
 
-  it('init', function (cb) {
+  test('init', function (t, done) {
     seneca.act('role:cache,cmd:delete', { key: 'a1' })
     seneca.act('role:cache,cmd:delete', { key: 'c1' })
     seneca.act('role:cache,cmd:delete', { key: 'd1' })
-    cb()
+    done()
   })
 
-  it('set1', function (cb) {
-    seneca.act('role:cache,cmd:set', { key: 'a1', val: 'b1' }, function (
-      err,
-      out
-    ) {
-      Assert.ok(null == err)
-      Assert.equal(out.key, 'a1')
-      cb()
-    })
+  test('set1', function (t, done) {
+    seneca.act(
+      'role:cache,cmd:set',
+      { key: 'a1', val: 'b1' },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(null == err)
+          Assert.equal(out.key, 'a1')
+        })
+      }
+    )
   })
 
-  it('get1', function (cb) {
+  test('get1', function (t, done) {
     seneca.act('role:cache,cmd:get', { key: 'a1' }, function (err, out) {
-      Assert.ok(null == err)
-      Assert.equal(out.value, 'b1')
-      cb()
+      check(done, function () {
+        Assert.ok(null == err)
+        Assert.equal(out.value, 'b1')
+      })
     })
   })
 
-  it('set2', function (cb) {
-    seneca.act('role:cache,cmd:set', { key: 'c1', val: 0 }, function (
-      err,
-      out
-    ) {
-      Assert.ok(null == err)
-      Assert.ok(out.key, 'c1')
-      cb()
-    })
+  test('set2', function (t, done) {
+    seneca.act(
+      'role:cache,cmd:set',
+      { key: 'c1', val: 0 },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(null == err)
+          Assert.ok(out.key, 'c1')
+        })
+      }
+    )
   })
 
-  it('incr1', function (cb) {
-    seneca.act('role:cache,cmd:incr', { key: 'c1', val: 1 }, function (
-      err,
-      out
-    ) {
-      Assert.ok(null == err)
-      Assert.equal(out.value, 1)
-      cb()
-    })
+  test('incr1', function (t, done) {
+    seneca.act(
+      'role:cache,cmd:incr',
+      { key: 'c1', val: 1 },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(null == err)
+          Assert.equal(out.value, 1)
+        })
+      }
+    )
   })
 
-  it('get2', function (cb) {
+  test('get2', function (t, done) {
     seneca.act('role:cache,cmd:get', { key: 'c1' }, function (err, out) {
-      Assert.ok(null == err)
-      Assert.equal(1, out.value)
-      cb()
+      check(done, function () {
+        Assert.ok(null == err)
+        Assert.equal(out.value, 1)
+      })
     })
   })
 
-  it('incr2', function (cb) {
-    seneca.act('role:cache,cmd:incr', { key: 'c1', val: 1 }, function (
-      err,
-      out
-    ) {
-      Assert.ok(null == err)
-      Assert.equal(out.value, 2)
-      cb()
-    })
+  test('incr2', function (t, done) {
+    seneca.act(
+      'role:cache,cmd:incr',
+      { key: 'c1', val: 1 },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(null == err)
+          Assert.equal(out.value, 2)
+        })
+      }
+    )
   })
 
-  it('get3', function (cb) {
+  test('get3', function (t, done) {
     seneca.act('role:cache,cmd:get', { key: 'c1' }, function (err, out) {
-      Assert.ok(null == err)
-      Assert.equal(2, out.value)
-      cb()
+      check(done, function () {
+        Assert.ok(null == err)
+        Assert.equal(out.value, 2)
+      })
     })
   })
 
-  it('delete', function (cb) {
+  test('delete', function (t, done) {
     seneca.act('role:cache,cmd:delete', { key: 'c1' }, function (err, out) {
-      Assert.ok(null == err)
-      Assert.equal(out.key, 'c1')
-      cb()
+      check(done, function () {
+        Assert.ok(null == err)
+        Assert.equal(out.key, 'c1')
+      })
     })
   })
 
-  it('add', function (cb) {
-    seneca.act('role:cache,cmd:add', { key: 'd1', val: 'e1' }, function (
-      err,
-      out
-    ) {
-      Assert.ok(null == err)
-      Assert.equal(out.key, 'd1')
-      cb()
-    })
+  test('add', function (t, done) {
+    seneca.act(
+      'role:cache,cmd:add',
+      { key: 'd1', val: 'e1' },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(null == err)
+          Assert.equal(out.key, 'd1')
+        })
+      }
+    )
   })
 
-  it("won't add if key already exists", function (cb) {
-    seneca.act('role:cache,cmd:add', { key: 'd1', val: 'e2' }, function (
-      err,
-      out
-    ) {
-      Assert(err)
-      cb()
-    })
+  test("won't add if key already exists", function (t, done) {
+    seneca.act(
+      'role:cache,cmd:add',
+      { key: 'd1', val: 'e2' },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(err)
+        })
+      }
+    )
   })
 
-  it('noop if key does not exist', function (cb) {
+  test('noop if key does not exist', function (t, done) {
     seneca.act('role:cache,cmd:delete', { key: 'zzz' }, function (err, out) {
-      Assert.ok(null == err)
-      Assert.equal(out.key, 'zzz')
-      cb()
+      check(done, function () {
+        Assert.ok(null == err)
+        Assert.equal(out.key, 'zzz')
+      })
     })
   })
 
-  it("won't incr unless value is an integer", function (cb) {
-    seneca.act('role:cache,cmd:incr', { key: 'd1', val: 1 }, function (
-      err,
-      out
-    ) {
-      Assert(err)
-      cb()
-    })
+  test("won't incr unless value is an integer", function (t, done) {
+    seneca.act(
+      'role:cache,cmd:incr',
+      { key: 'd1', val: 1 },
+      function (err, out) {
+        check(done, function () {
+          Assert.ok(err)
+        })
+      }
+    )
   })
 
-  lab.it('close', async () => {
+  test('close', async () => {
     var seneca = Seneca().test().quiet().use(Plugin, plugin_options)
 
     await seneca.ready()
@@ -174,24 +183,19 @@ describe('memcached', function () {
     Assert.ok(ended, 'memcached connection was not closed')
   })
 
-  lab.it('close shared instance', async () => {
+  test('close shared instance', async () => {
     await seneca.close()
   })
 })
 
-function make_it(lab) {
-  return function it(name, opts, func) {
-    if ('function' === typeof opts) {
-      func = opts
-      opts = {}
-    }
-
-    lab.it(
-      name,
-      opts,
-      Util.promisify(function (x, fin) {
-        func(fin)
-      })
-    )
+// Run the assertions of a reply callback and end the test with their
+// result. An assertion that throws inside a Seneca callback could otherwise
+// be swallowed by Seneca and only show up as a timeout.
+function check(done, assertions) {
+  try {
+    assertions()
+  } catch (e) {
+    return done(e)
   }
+  done()
 }
