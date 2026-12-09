@@ -62,7 +62,7 @@ messages and choose memcached by loading this plugin. See
 ## Support
 
 * [GitHub issues](https://github.com/senecajs/seneca-memcached-cache/issues)
-* [Seneca documentation](https://github.com/senecajs/seneca/tree/master/docs)
+* [Seneca documentation](https://github.com/senecajs/seneca/tree/main/docs)
 * Sponsored by [Voxgig](https://www.voxgig.com)
 
 ## API
