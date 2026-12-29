@@ -168,6 +168,17 @@ describe('memcached', function () {
     )
   })
 
+  test('append and prepend', async () => {
+    const p = 'plugin:memcached-cache'
+    const key = 'concat'
+    await seneca.post(p + ',cmd:set', { key, val: 'b' })
+    const appended = await seneca.post(p + ',cmd:append', { key, val: 'c' })
+    const prepended = await seneca.post(p + ',cmd:prepend', { key, val: 'a' })
+    Assert.equal(appended.key, key)
+    Assert.equal(prepended.key, key)
+    Assert.equal((await seneca.post(p + ',cmd:get', { key })).value, 'abc')
+  })
+
   test('close', async () => {
     var seneca = Seneca().test().quiet().use(Plugin, plugin_options)
 

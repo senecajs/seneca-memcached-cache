@@ -35,8 +35,8 @@ Seneca 3. What differs for users of the plugin:
 
 ## Limits
 
-* `append`, `prepend` and `cas` do not work (see
-  [Messages](../reference/messages.md#pluginmemcached-cachecmdappend-and-cmdprepend)).
+* `cas` does not work (see
+  [Messages](../reference/messages.md#pluginmemcached-cachecmdcas)).
 * The [memcached](https://www.npmjs.com/package/memcached) client
   (2.2.2) has not been released since 2018.
 * A message `expires` of `0` falls back to the `expires` option.

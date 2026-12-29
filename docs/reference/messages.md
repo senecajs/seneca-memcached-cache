@@ -55,10 +55,8 @@ Replace the value of an existing key. Parameters as for `set`. Reply:
 
 ## plugin:memcached-cache,cmd:append and cmd:prepend
 
-Intended to append or prepend `val` to an existing value. Currently
-broken: the plugin passes an `expires` argument the memcached client
-does not accept for these commands, and the action fails with
-`args.callback is not a function`.
+Append or prepend `val` to the existing string at `key`. Both commands
+ignore `expires`, keep the existing expiry and reply with `{ key }`.
 
 ## plugin:memcached-cache,cmd:cas
 

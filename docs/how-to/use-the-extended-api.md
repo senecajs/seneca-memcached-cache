@@ -10,8 +10,10 @@ Goal: use memcached commands that are not part of the Common Cache API.
    await seneca.post(p + ',cmd:flush')
    await seneca.post(p + ',cmd:set', { key: 'g', val: 'abc' })
    await seneca.post(p + ',cmd:replace', { key: 'g', val: 'r' })
+   await seneca.post(p + ',cmd:append', { key: 'g', val: 'ed' })
+   await seneca.post(p + ',cmd:prepend', { key: 'g', val: 'infra' })
    console.log(await seneca.post(p + ',cmd:gets', { key: 'g' }))
-   // { value: { g: 'r', cas: '73' } }
+   // { value: { g: 'infrared', cas: '73' } }
    ```
 
 2. Handle refused writes. `add` on an existing key and `replace` on a
@@ -32,6 +34,6 @@ Goal: use memcached commands that are not part of the Common Cache API.
    const client = await seneca.post('role:cache,get:native')
    ```
 
-`append`, `prepend` and `cas` do not currently work; see
-[Messages](../reference/messages.md#pluginmemcached-cachecmdappend-and-cmdprepend).
+`cas` does not currently work. See
+[Messages](../reference/messages.md#pluginmemcached-cachecmdcas).
 The complete program is [examples/extended-api.js](../examples/extended-api.js).

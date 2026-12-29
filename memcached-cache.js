@@ -28,12 +28,17 @@ module.exports = function memcached_cache(options) {
     return function (args, cb) {
       var key = args.key
       var val = args.val
-      var expires = args.expires || options.expires
 
-      mi[kind](key, val, expires, function (err, out) {
+      function reply(err) {
         var result = options.legacy.scalar_results ? key : { key: key }
         cb(err, result)
-      })
+      }
+
+      if (kind === 'append' || kind === 'prepend') {
+        mi[kind](key, val, reply)
+      } else {
+        mi[kind](key, val, args.expires || options.expires, reply)
+      }
     }
   }
 

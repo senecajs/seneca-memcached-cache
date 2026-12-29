@@ -1,6 +1,5 @@
-// The plugin:memcached-cache actions add, replace, gets, stats and flush,
-// and the native client. (append, prepend and cas are currently broken,
-// see docs/reference/messages.md.)
+// The plugin:memcached-cache actions add, replace, append, prepend,
+// gets, stats and flush, and the native client.
 const Seneca = require('seneca')
 
 const host = process.env.SENECA_TEST_MEMCACHED_HOST || '127.0.0.1'
@@ -25,6 +24,8 @@ async function main() {
   }
 
   await seneca.post(p + ',cmd:replace', { key: 'g', val: 'r' })
+  await seneca.post(p + ',cmd:append', { key: 'g', val: 'ed' })
+  await seneca.post(p + ',cmd:prepend', { key: 'g', val: 'infra' })
   console.log(await seneca.post(p + ',cmd:gets', { key: 'g' }))
 
   const stats = await seneca.post(p + ',cmd:stats')
